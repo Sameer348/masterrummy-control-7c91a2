@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MasterRummy Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#252b31;font:16px/1.55 system-ui,sans-serif}main{max-width:680px;margin:8vh auto;padding:24px}small{color:#52685f;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:10px 0 16px}section{background:white;border:1px solid #dce5df;border-radius:20px;padding:24px;margin:22px 0}h2{font-size:22px;margin:0 0 12px}.status{display:inline-block;border-radius:30px;background:#e2ece6;color:#315e52;padding:6px 14px;font-weight:700}a{display:inline-block;background:#315e52;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}p{margin:10px 0;color:#53635d}li{margin:8px 0}footer{font-size:13px;color:#53635d}
+</style></head><body><main>
+<small>ADMIN PANEL</small><h1>MasterRummy Control</h1>
+<p>Manage the availability of the clearly labeled MasterRummy button in Notes.</p>
+<section><h2>Current availability</h2><span class="status" id="status">Checking…</span><p id="detail">Loading the latest published setting.</p></section>
+<section><h2>Change availability</h2>
+<p>Sign in to the GitHub account that owns this repository to make changes.</p>
+<ol><li>Open the control workflow below.</li><li>Select <b>Run workflow</b>, choose <b>on</b> or <b>off</b>, and run it.</li><li>Wait for the deployment to finish, then refresh this page.</li></ol>
+<a href="https://github.com/Sameer348/masterrummy-control-7c91a2/actions/workflows/control.yml">Manage on GitHub</a>
+</section><footer>The status is public. Only repository writers can change it.</footer>
+</main><script>
+async function refresh(){try{const r=await fetch('./availability.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const j=await r.json();if(typeof j.masterRummyEnabled!=='boolean')throw Error();document.querySelector('#status').textContent=j.masterRummyEnabled?'ON · Available':'OFF · Unavailable';document.querySelector('#detail').textContent='Published setting. The app checks periodically while open.';}catch(e){document.querySelector('#status').textContent='Status unavailable';document.querySelector('#detail').textContent='Refresh to try again.'}}refresh();
+</script></body></html>
