@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MasterRummy Control</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#252b31;font:16px/1.55 system-ui,sans-serif}main{max-width:680px;margin:8vh auto;padding:24px}small{color:#52685f;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:10px 0 16px}section{background:white;border:1px solid #dce5df;border-radius:20px;padding:24px;margin:22px 0}h2{font-size:22px;margin:0 0 12px}.status{display:inline-block;border-radius:30px;background:#e2ece6;color:#315e52;padding:6px 14px;font-weight:700}a{display:inline-block;background:#315e52;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}p{margin:10px 0;color:#53635d}li{margin:8px 0}footer{font-size:13px;color:#53635d}
-</style></head><body><main>
-<small>ADMIN PANEL</small><h1>MasterRummy Control</h1>
-<p>Choose the saved opening mode for Notes and MasterRummy.</p>
-<section><h2>Current mode</h2><span class="status" id="status">Checking…</span><p id="detail">Loading the latest published setting.</p></section>
-<section><h2>Change app mode</h2>
-<p>Sign in to the GitHub account that owns this repository to make changes.</p>
-<ol><li>Open the control workflow below.</li><li>Select <b>Run workflow</b>, choose <b>Notes</b> or <b>MasterRummy</b>, and run it.</li><li>Wait for the deployment to finish, then refresh this page.</li></ol>
-<a href="https://github.com/Sameer348/masterrummy-control-7c91a2/actions/workflows/control.yml">Manage on GitHub</a>
-</section><footer>The status is public. Only repository writers can change it.</footer>
-</main><script>
-async function refresh(){try{const r=await fetch('./availability.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const j=await r.json();if(typeof j.masterRummyEnabled!=='boolean')throw Error();document.querySelector('#status').textContent=j.masterRummyEnabled?'MasterRummy':'Notes';document.querySelector('#detail').textContent='The app remembers this mode and checks for updates while open.';}catch(e){document.querySelector('#status').textContent='Status unavailable';document.querySelector('#detail').textContent='Refresh to try again.'}}refresh();
-</script></body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>App Mode Control</title><link rel="stylesheet" href="./panel.css">
+</head><body>
+<main class="shell">
+<header class="header"><div class="mark" aria-hidden="true">A</div><div><div class="brand">App Control</div><div class="muted">Admin dashboard</div></div><span class="live" id="live">Checking</span></header>
+<section class="intro"><p class="eyebrow">APPLICATION SETTINGS</p><h1>Choose app mode</h1><p class="muted">Select the mode you want the app to use.</p></section>
+<section class="current" aria-live="polite"><div><span class="eyebrow">CURRENT MODE</span><strong id="current">Checking…</strong></div><span class="current-dot" aria-hidden="true"></span></section>
+<section class="choices" aria-label="Select app mode">
+<button class="choice" id="notes" type="button" disabled><span class="icon" aria-hidden="true">▤</span><span class="choice-title">Notes</span><span class="choice-desc">Open the Notes mode</span><span class="badge" id="notes-badge">Select</span></button>
+<button class="choice" id="rummy" type="button" disabled><span class="icon" aria-hidden="true">♧</span><span class="choice-title">MasterRummy</span><span class="choice-desc">Open the MasterRummy mode</span><span class="badge" id="rummy-badge">Select</span></button>
+</section>
+<p id="message" class="message" role="status" aria-live="polite">Loading published mode…</p>
+<section class="auth">
+<div id="connected" hidden><span id="account"></span><button id="disconnect" class="text-button" type="button">Disconnect</button></div>
+<details id="auth-details"><summary>Connect GitHub to change mode</summary>
+<p class="muted">Use a fine-grained token for this repository with Actions read and write access. It stays in this page's memory and is sent directly to GitHub.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a GitHub token ↗</a>
+<form id="auth-form"><label for="token">GitHub token</label><div class="input-row"><input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="Paste token here"><button class="connect" type="submit">Connect</button></div></form>
+</details>
+</section>
+<footer>Changes are published through GitHub. The app checks for updates while open.</footer>
+</main><script src="./panel.js"></script>
+</body></html>
